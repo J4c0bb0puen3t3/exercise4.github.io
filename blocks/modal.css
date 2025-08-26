@@ -1,0 +1,120 @@
+.modal {
+  font-family: "Poppins", sans-serif;
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 20, 20, 0.6);
+  backdrop-filter: blur(6px);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.modal_is-opened {
+  display: flex;
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+.modal__content {
+  width: 90%;
+  max-width: 340px; 
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  padding: 24px 20px;
+  position: relative;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+/* Animación más sutil */
+@keyframes fadeIn {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+.modal__title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #1e2538;
+  text-align: center;
+}
+
+
+.modal__input {
+  height: 40px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1.5px solid #ccc;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+}
+
+.modal__input:focus {
+  border-color: #00bfff;
+  outline: none;
+}
+
+
+.modal__submit {
+  background: #00bfff;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 0;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-top: 12px;
+}
+
+.modal__submit:hover {
+  background: #0099cc;
+}
+
+/* Botón de cierre */
+.modal__close,
+.modal__close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  background: #f1f1f1 url("../images/close.svg") center no-repeat;
+  background-size: 14px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.modal__close:hover,
+.modal__close-btn:hover {
+  background: #e4e4e4;
+}
+
+/* Errores */
+.modal__error {
+  font-size: 12px;
+  color: #ff4d4d;
+  margin-top: 4px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.modal__error_visible {
+  opacity: 1;
+}
