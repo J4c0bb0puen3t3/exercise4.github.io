@@ -1,80 +1,164 @@
+/* =========================
+   CONTENEDOR PRINCIPAL
+========================= */
 .traveler-profile {
-  font-family: "Inter", Arial, sans-serif;
-  color: #fff;
+  background: #FDFAF6;
+  padding: 24px 20px 16px;
+}
+
+/* =========================
+   FILA SUPERIOR
+========================= */
+.profile-top {
   display: flex;
-  align-items: center;
-  padding: 40px 0 32px;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 16px;
 }
 
-.traveler-profile__details {
-  display: grid;
-  grid-template-areas:
-    "title button"
-    "description description";
-  grid-template-columns: minmax(auto, 373px) auto;
-  grid-gap: 7px 17px;
-}
-
-.traveler-profile__name {
-  font-size: 42px;
-  line-height: 48px;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  grid-area: title;
-  margin: 0;
-}
-
-.traveler-profile__details {
-  font-size: 18px;
-  line-height: 22px;
-  grid-area: description;
-  margin: 0;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  max-width: 373px;
+/* =========================
+   AVATAR
+========================= */
+.avatar-wrapper {
+  position: relative;
+  flex-shrink: 0;
 }
 
 .traveler-profile__image {
-  width: 120px;
-  height: 120px;
+  width: 84px;
+  height: 84px;
   border-radius: 50%;
   object-fit: cover;
-  background-position: center;
-  margin-right: 29px;
+  box-shadow: 0 0 0 2px #C97B5A;
 }
 
-.traveler-profile__add-place-btn {
-  width: 150px;
-  height: 50px;
-  background: transparent url("../images/add-icon.svg") center no-repeat;
-  background-size: 22px;
-  border-radius: 2px;
-  border: 2px solid #fff;
-  cursor: pointer;
-  margin-left: auto;
+.avatar-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #C97B5A, #D4A853);
+  z-index: -1;
 }
 
-.traveler-profile__add-place-btn:hover {
-  opacity: 0.6;
+/* =========================
+   ESTADÍSTICAS
+========================= */
+.profile-stats {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+  padding-top: 10px;
 }
 
-.traveler-profile__edit-btn {
-  width: 24px;
-  height: 24px;
-  background: transparent url("../images/edit-icon.svg") center no-repeat;
-  background-size: 10px 10px;
-  border: 1px solid #fff;
-  grid-area: button;
-  align-self: center;
+.stat-item {
+  text-align: center;
+}
 
-  cursor: pointer;
-  padding: 0;
+.stat-item strong {
+  display: block;
+  font-size: 25px;
+  font-weight: 700;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1A1A1A;
+}
+
+.stat-item span {
+  font-size: 20px;
+  font-weight: 500;
+  color: #6B6B6B;
+}
+
+/* =========================
+   DETALLES PERFIL
+========================= */
+.traveler-profile__details {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.traveler-profile__name {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1A1A1A;
   margin: 0;
 }
 
+.traveler-profile__bio {
+  font-size: 13px;
+  color: #6B6B6B;
+  margin: 0;
+}
+
+/* =========================
+   BOTÓN EDITAR
+========================= */
+.traveler-profile__edit-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 8px;
+  border: 1px solid #E5E5E5;
+  background: white;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all .25s ease;
+}
+
+.traveler-profile__edit-btn::before {
+  content: "✏️";
+  font-size: 14px;
+}
+
 .traveler-profile__edit-btn:hover {
-  opacity: 0.6;
+  background: #C97B5A;
+  border-color: #C97B5A;
+  transform: scale(1.05);
+}
+
+/* =========================
+   BOTÓN ADD PLACE
+========================= */
+.traveler-profile__add-place-btn {
+  margin-top: 12px;
+
+  background: transparent;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+
+  padding: 8px;
+
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all .25s ease;
+}
+
+.traveler-profile__add-place-btn::before {
+  content: "+ Add place";
+}
+
+.traveler-profile__add-place-btn:hover {
+  background: #C97B5A;
+  color: white;
+  border-color: #C97B5A;
 }

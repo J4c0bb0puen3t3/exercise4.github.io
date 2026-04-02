@@ -1,16 +1,39 @@
 .banner {
-  min-height: 120px;
-  font-family: "Inter", Arial, sans-serif;
+  background: #1A1A1A;
+  padding: 16px 20px;
   display: flex;
   align-items: center;
-  /* Use RGBA to specify opacity */
-  border-bottom: 1px solid rgba(84, 84, 84, 0.7);
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 0.5px solid #333;
 }
 
-/* The best solution is shown here - suggest it in "Could be improved" */
-
 .banner__logo {
-  width: 173px;
-  height: 33px;
+  height: 32px;
   object-fit: contain;
+  display: none;
+}
+
+.banner__title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: #F5EFE6;
+  letter-spacing: 0.5px;
+}
+
+.banner__title span {
+  color: #C97B5A;
+  font-style: italic;
+}
+
+.banner__icons {
+  display: flex;
+  gap: 18px;
+}
+
+.banner__icons svg {
+  color: #F5EFE6;
+  cursor: pointer;
 }
